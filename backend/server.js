@@ -14,6 +14,14 @@ const produtov = {
    lapiseira: 7.99 
 };
 
+const produtoI = {
+    caderno: "/caderno.png",
+    lapis: "/lapis.png",
+    caneta: "/caneta.png",
+    lapiseira:"/lapiseira.png",
+    vazio:"/vazio.png"
+};
+
 app.post('/calcularproduto', (req,res)=> {
     const {quantidade, tipoProduto} = req.body;
 
@@ -27,15 +35,16 @@ app.post('/calcularproduto', (req,res)=> {
     }
     
     const precoPorProduto = produtov[tipoProduto.toLowerCase()];
+    const produtoImagem = produtoI[tipoProduto.toLowerCase()];
 
     if(precoPorProduto === undefined)
     {
-        return res.status(400).json({error: 'Erro ao realizar o calculo'});
+        return res.status(400).json({error: 'Insira um produto válido'});
     }
 
     const valorTotal = quantidade* precoPorProduto;
 
-    res.json({valorTotal: valorTotal.toFixed(2)});
+    res.json({valorTotal: valorTotal.toFixed(2), produtoImagem: produtoImagem});
 });
 
 app.listen(port, () => {
